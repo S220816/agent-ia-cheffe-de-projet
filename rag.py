@@ -6,7 +6,8 @@ documents = []
 for fichier in sorted(Path("data/documents").glob("*.txt")):
     documents.append({"source": fichier.name, "texte": fichier.read_text()})
 
-vectoriseur = TfidfVectorizer(strip_accents="unicode", lowercase=True)
+MOTS_VIDES = ["le","la","les","de","des","du","un","une","et","a","est","quelle","quelles","quel","quand","pourquoi","pour","en","au","aux","ce","se","sur","par","que","qui","nous","vous","il"]
+vectoriseur = TfidfVectorizer(strip_accents="unicode", lowercase=True, stop_words=MOTS_VIDES)
 matrice = vectoriseur.fit_transform([d["texte"] for d in documents])
 
 
