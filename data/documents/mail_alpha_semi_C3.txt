@@ -1,0 +1,9 @@
+De : Alpha Semi - Service client
+Objet : Commande C3 - Retard de livraison des puces Wi-Fi 7
+Date : 2027-03-08
+
+Bonjour,
+Nous vous informons que la commande C3 (600 puces Wi-Fi 7) ne pourra pas etre livree le 12 mars comme prevu.
+Cause : penurie de substrats chez notre sous-traitant a Taiwan, suite a l'arret d'une ligne de production.
+Nouvelle date de livraison estimee : 30 mars 2027.
+Nous vous prions de nous excuser pour ce contretemps.

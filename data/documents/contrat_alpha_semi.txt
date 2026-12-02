@@ -1,0 +1,5 @@
+Contrat cadre - Alpha Semi
+Article 7 - Penalites de retard
+En cas de retard de livraison superieur a 7 jours, le fournisseur verse une penalite de 1 % du montant de la commande par semaine de retard, plafonnee a 10 %.
+Article 9 - Force majeure
+Les catastrophes naturelles et les arrets de production chez un sous-traitant de rang 2 ne constituent pas un cas de force majeure.

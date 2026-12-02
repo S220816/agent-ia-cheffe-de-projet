@@ -1,0 +1,32 @@
+from pathlib import Path
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+documents = []
+for fichier in sorted(Path("data/documents").glob("*.txt")):
+    documents.append({"source": fichier.name, "texte": fichier.read_text()})
+
+vectoriseur = TfidfVectorizer(strip_accents="unicode", lowercase=True)
+matrice = vectoriseur.fit_transform([d["texte"] for d in documents])
+
+
+def rechercher(question, k=2, seuil=0.1):
+    scores = cosine_similarity(vectoriseur.transform([question]), matrice)[0]
+    meilleurs = scores.argsort()[::-1][:k]
+    resultats = []
+    for i in meilleurs:
+        if scores[i] >= seuil:
+            resultats.append({"source": documents[i]["source"], "score": round(float(scores[i]), 2)})
+    return resultats
+
+
+if __name__ == "__main__":
+    questions = [
+        "Pourquoi la commande C3 des puces Wi-Fi est en retard ?",
+        "Quand arrivent les cartes electroniques de Gamma PCB ?",
+        "Quelles penalites de retard pour Alpha Semi ?",
+        "Quelle est la meteo a Paris ?",
+    ]
+    for q in questions:
+        print(q)
+        print("   ->", rechercher(q) or "aucun document pertinent")

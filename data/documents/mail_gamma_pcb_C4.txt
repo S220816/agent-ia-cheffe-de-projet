@@ -1,0 +1,8 @@
+De : Gamma PCB - Logistique
+Objet : Commande C4 - Report de livraison des cartes electroniques
+Date : 2027-03-14
+
+Bonjour,
+La commande C4 (600 cartes electroniques) prend du retard suite a un controle qualite non conforme sur le premier lot.
+Le lot est en cours de refabrication.
+Nouvelle date de livraison confirmee : 24 mars 2027.

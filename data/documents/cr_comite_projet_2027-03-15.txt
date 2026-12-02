@@ -1,0 +1,7 @@
+Compte rendu - Comite projet Box Fibre
+Date : 2027-03-15
+
+Points abordes :
+- Retard des puces Wi-Fi d'Alpha Semi : risque sur la pre-serie PVT (J7). Action : demander une livraison partielle de 200 puces.
+- Cartes Gamma PCB : refabrication en cours, suivi quotidien.
+- Le client attend la pre-serie pour lancer ses tests terrain.
