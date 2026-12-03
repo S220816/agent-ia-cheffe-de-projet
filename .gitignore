@@ -1,1 +1,3 @@
 .venv/
+data/DataCo*.csv
+data/tokenized_access_logs.csv
