@@ -54,7 +54,7 @@ Reponse finale courte : jalon, retard, cause, impact sur la suite, sources (noms
 Tu proposes, la cheffe de projet decide."""
 
 
-def demander(question, max_etapes=6):
+def demander(question, max_etapes=6, preuves=None):
     messages = [{"role": "system", "content": SYSTEME},
                 {"role": "user", "content": question}]
     for _ in range(max_etapes):
@@ -74,6 +74,8 @@ def demander(question, max_etapes=6):
                 resultat = OUTILS[nom](**args)
             except Exception as e:
                 resultat = {"erreur": str(e)}
+            if preuves is not None:
+                preuves.append({"outil": nom, "arguments": args, "resultat": resultat})
             messages.append({"role": "tool", "tool_call_id": appel.id, "name": nom,
                              "content": json.dumps(resultat, ensure_ascii=False, default=str)})
     return "Arret : trop d'etapes, verification humaine necessaire."
