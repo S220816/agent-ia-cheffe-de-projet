@@ -1,7 +1,10 @@
 import json
 import os
 from dotenv import load_dotenv
-from openai import OpenAI
+from dotenv import load_dotenv
+load_dotenv()
+from langfuse.openai import OpenAI
+from langfuse import observe
 from marge import analyser_jalon
 from propagation import propager, jalons
 from rag import rechercher
@@ -11,6 +14,7 @@ client = OpenAI(api_key=os.getenv("MISTRAL_API_KEY"), base_url="https://api.mist
 MODELE = "mistral-small-latest"
 
 
+@observe(name="propager")
 def outil_propager(jalon_id, retard_jours):
     dates = propager(jalon_id, retard_jours)
     return {j: {"nouvelle_date": str(d.date()),
@@ -19,9 +23,9 @@ def outil_propager(jalon_id, retard_jours):
 
 
 OUTILS = {
-    "analyser_jalon": analyser_jalon,
+    "analyser_jalon": observe(name="analyser_jalon")(analyser_jalon),
     "propager": outil_propager,
-    "rechercher": rechercher,
+    "rechercher": observe(name="rechercher")(rechercher),
 }
 
 SCHEMAS = [
@@ -54,6 +58,7 @@ Reponse finale courte : jalon, retard, cause, impact sur la suite, sources (noms
 Tu proposes, la cheffe de projet decide."""
 
 
+@observe()
 def demander(question, max_etapes=6, preuves=None):
     messages = [{"role": "system", "content": SYSTEME},
                 {"role": "user", "content": question}]

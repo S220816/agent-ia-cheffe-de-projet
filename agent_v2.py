@@ -1,4 +1,5 @@
 import json
+from langfuse import observe
 from agent import client, MODELE
 from agent import demander as demander_v1
 
@@ -15,6 +16,7 @@ Reponds uniquement en JSON : {"valide": true ou false, "problemes": ["..."], "re
 La reponse corrigee utilise SEULEMENT les resultats des outils. Si une information manque, dis-le."""
 
 
+@observe()
 def verifier(question, reponse, preuves):
     contenu = json.dumps({"question": question, "resultats_outils": preuves,
                           "reponse_proposee": reponse}, ensure_ascii=False, default=str)
@@ -36,6 +38,7 @@ def verifier(question, reponse, preuves):
     return json.loads(contenu_rep)
 
 
+@observe(name="agent_v2")
 def demander(question):
     preuves = []
     reponse = demander_v1(question, preuves=preuves)

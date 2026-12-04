@@ -31,3 +31,6 @@ with open(sortie, "w") as f:
                            ensure_ascii=False) + "\n")
 
 print(f"\nResultats enregistres dans {sortie}")
+
+from langfuse import get_client
+get_client().flush()
