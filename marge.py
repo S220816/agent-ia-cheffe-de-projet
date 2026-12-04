@@ -27,11 +27,18 @@ def analyser_jalon(jalon_id):
     marge = (jalon["date_prevue"] - fin).days
     etat = "MENACE" if marge < 0 else "sous controle"
 
-    print(f"{jalon_id} ({jalon['nom']}) : commandes {list(cmd['id'])}")
-    print(f"   dernier composant : {bloquante} le {derniere.date()}")
-    print(f"   fabrication {of['id']} : {debut.date()} -> {fin.date()}")
-    print(f"   marge {marge} j -> {etat}")
+    return {
+        "jalon": jalon_id,
+        "nom": jalon["nom"],
+        "date_jalon": str(jalon["date_prevue"].date()),
+        "commande_bloquante": bloquante,
+        "arrivee_dernier_composant": str(derniere.date()),
+        "fin_fabrication": str(fin.date()),
+        "marge_jours": int(marge),
+        "etat": etat,
+    }
 
 
-for jalon_id in ofs["jalon_id"]:
-    analyser_jalon(jalon_id)
+if __name__ == "__main__":
+    for jalon_id in ofs["jalon_id"]:
+        print(analyser_jalon(jalon_id))

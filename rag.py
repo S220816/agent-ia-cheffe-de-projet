@@ -17,7 +17,7 @@ def rechercher(question, k=2, seuil=0.1):
     resultats = []
     for i in meilleurs:
         if scores[i] >= seuil:
-            resultats.append({"source": documents[i]["source"], "score": round(float(scores[i]), 2)})
+            resultats.append({"source": documents[i]["source"], "score": round(float(scores[i]), 2), "texte": documents[i]["texte"]})
     return resultats
 
 
