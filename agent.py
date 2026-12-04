@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 from marge import analyser_jalon
-from propagation import propager
+from propagation import propager, jalons
 from rag import rechercher
 
 load_dotenv()
@@ -13,7 +13,9 @@ MODELE = "mistral-small-latest"
 
 def outil_propager(jalon_id, retard_jours):
     dates = propager(jalon_id, retard_jours)
-    return {j: str(d.date()) for j, d in dates.items()}
+    return {j: {"nouvelle_date": str(d.date()),
+                "decalage_jours": (d - jalons.loc[j, "date_prevue"]).days}
+            for j, d in dates.items()}
 
 
 OUTILS = {
@@ -56,7 +58,7 @@ def demander(question, max_etapes=6):
     messages = [{"role": "system", "content": SYSTEME},
                 {"role": "user", "content": question}]
     for _ in range(max_etapes):
-        reponse = client.chat.completions.create(model=MODELE, messages=messages, tools=SCHEMAS)
+        reponse = client.chat.completions.create(model=MODELE, messages=messages, tools=SCHEMAS, temperature=0)
         msg = reponse.choices[0].message
         if not msg.tool_calls:
             return msg.content
